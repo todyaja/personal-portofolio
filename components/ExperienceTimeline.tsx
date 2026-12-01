@@ -14,14 +14,42 @@ type ExperienceEntry = {
 const BLUR_PLACEHOLDER =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
 
+// Same logo set as the Skills section (Devicon MIT / Simple Icons CC0 SVGs)
 const TECH_LOGOS: Record<string, string> = {
+  Go: "/assets/tech/go.svg",
   Java: "/assets/tech/java.png",
   Kotlin: "/assets/tech/kotlin.png",
+  Typescript: "/assets/tech/typescript.svg",
+  Vue: "/assets/tech/vue.svg",
+  Spring: "/assets/tech/spring.svg",
+  NextJS: "/assets/tech/nextjs.svg",
+  NestJS: "/assets/tech/nestjs.svg",
+  "React JS": "/assets/tech/reactjs.png",
   ".NET Core": "/assets/tech/net.png",
   ".NET Entity Framework": "/assets/tech/net.png",
-  "Oracle DB": "/assets/tech/oracle.png",
+  CodeIgniter: "/assets/tech/codeigniter.svg",
+  "Drizzle-ORM": "/assets/tech/drizzle.svg",
   PostgreSQL: "/assets/tech/postgre.png",
-  "React JS": "/assets/tech/reactjs.png",
+  "Oracle DB": "/assets/tech/oracle.png",
+  "SQL Server": "/assets/tech/sqlserver.svg",
+  "Cosmos DB": "/assets/tech/cosmosdb.svg",
+  Redis: "/assets/tech/redis.svg",
+  Elasticsearch: "/assets/tech/elasticsearch.svg",
+  Kibana: "/assets/tech/kibana.svg",
+  Kafka: "/assets/tech/kafka.svg",
+  RabbitMQ: "/assets/tech/rabbitmq.svg",
+  Docker: "/assets/tech/docker.svg",
+  "Azure Function": "/assets/tech/azure.svg",
+  "Azure DevOps": "/assets/tech/azuredevops.svg",
+  "Red Hat OpenShift": "/assets/tech/openshift.svg",
+  JumpServer: "/assets/tech/jumpserver.png",
+  Jest: "/assets/tech/jest.svg",
+  GitHub: "/assets/tech/github.svg",
+  BitBucket: "/assets/tech/bitbucket.svg",
+  Gitlab: "/assets/tech/gitlab.svg",
+  Jira: "/assets/tech/jira.svg",
+  Confluence: "/assets/tech/confluence.svg",
+  ClickUp: "/assets/tech/clickup.svg",
 };
 
 const experiences: ExperienceEntry[] = [
@@ -154,7 +182,8 @@ function TechBadge({ name }: { name: string }) {
           alt={name}
           width={16}
           height={16}
-          style={{ imageRendering: "pixelated" }}
+          // Upscale small PNGs crisply; SVGs stay smooth
+          style={logo.endsWith(".png") ? { imageRendering: "pixelated" } : undefined}
           loading="lazy"
           placeholder="blur"
           blurDataURL={BLUR_PLACEHOLDER}
